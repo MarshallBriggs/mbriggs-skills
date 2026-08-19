@@ -127,7 +127,33 @@ If reset is configured as natural-language instructions instead of an endpoint, 
 
 If no reset config exists at all, skip this step entirely.
 
+## Delegated execution (token discipline)
+
+Steps 1–4 (analyze, generate the checklist, get the user's confirmation,
+pre-flight) run in the **main thread** — they're cheap and need your code
+context and the user's sign-off. **Steps 5–6 (running the browser tests and
+writing the report) run in a subagent launched explicitly on Opus** — set its
+model to Opus when you spawn it; do not let it inherit the session model.
+Billing the browser bulk at Opus instead of the session model is half the point.
+
+Browser driving is the expensive part: every `browser_snapshot` stays in
+context and each step re-sends all prior snapshots, so a full checklist run
+grows superlinearly. Keeping that pile in an isolated Opus context — off the
+main session's model — is the other half.
+
+Hand the subagent everything it needs to run without your context: the
+confirmed checklist, the frontend URL, the output-directory path, the
+`data-testid` pool from Step 1, and any reset state. Point it at Steps 5–6 of
+this skill for the how. It owns every Playwright call, saves screenshots to the
+output directory, writes `report.md`, and returns a **compact summary only** —
+pass/fail counts, the report path, and the bug list. It must not paste raw
+snapshots or screenshots into its reply; that bulk is exactly what delegation
+keeps out of the main thread.
+
 ## Step 5: Run Tests
+
+**This step runs in the Opus subagent** the main thread spawned (see Delegated
+execution above) — the instructions below are for that subagent.
 
 Navigate to the frontend URL using `mcp__playwright__browser_navigate`.
 
@@ -147,7 +173,7 @@ For each test in your checklist:
 
 ## Step 6: Report
 
-Write `report.md` to the output directory with:
+The subagent writes `report.md` to the output directory with:
 
 ```markdown
 # Smoketest Report
@@ -169,7 +195,9 @@ Write `report.md` to the output directory with:
 X/Y tests passed.
 ```
 
-Tell the user the results and where the report is saved.
+The subagent returns a compact summary — pass/fail counts, the report path, and
+any bugs — and the main thread relays that to the user (it does not need the raw
+screenshots or snapshots).
 
 ---
 
