@@ -2,7 +2,7 @@
 
 Marshall Briggs's personal Claude skills, packaged as a single plugin in a single-repo marketplace.
 
-This repo is the **one source of truth**. Push to `main` and every surface picks it up:
+This repo is the **one source of truth**. Push to `master` and every surface picks it up:
 
 ```
 edit (Claude Code on any machine / Claude Code on the web / GitHub)
