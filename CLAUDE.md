@@ -21,7 +21,7 @@ All skills currently live in the single `mbriggs-skills` plugin and go to every 
 
 ## How changes reach every device
 
-1. Commit and push to `main` here. **Pushing is the release.**
+1. Commit and push to `master` here. **Pushing is the release.**
 2. claude.ai pulls it (the marketplace is added on the account with **Sync automatically** on).
 3. Chat and Cowork get the new version; Claude Code downloads it as `mbriggs-skills@synced` at the next session start (`/reload-plugins` to load mid-session).
 
