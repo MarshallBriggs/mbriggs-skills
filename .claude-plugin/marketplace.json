@@ -1,5 +1,6 @@
 {
   "name": "mbriggs-skills",
+  "description": "Marshall Briggs's personal Claude skills, one plugin, synced to every surface.",
   "owner": {
     "name": "Marshall Briggs",
     "url": "https://github.com/MarshallBriggs"
@@ -7,11 +8,8 @@
   "plugins": [
     {
       "name": "mbriggs-skills",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/MarshallBriggs/mbriggs-skills-plugin.git"
-      },
-      "description": "Marshall's Claude Code skills — UX playtesting with persona simulation, browser smoketesting driven by git diff, and exhaustive design grilling. Bundles Playwright MCP."
+      "source": "./plugins/mbriggs-skills",
+      "description": "Marshall's personal skills — design grilling, UX playtesting with persona simulation, and browser smoketesting driven by git diff. Bundles Playwright MCP (used in Claude Code and Cowork)."
     }
   ]
 }
