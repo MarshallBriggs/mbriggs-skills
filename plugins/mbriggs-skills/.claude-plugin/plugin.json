@@ -1,0 +1,30 @@
+{
+  "name": "mbriggs-skills",
+  "description": "Marshall's personal skills. Exhaustive design grilling, UX playtesting with persona simulation, and browser smoketests driven by git diff. Bundles the Playwright MCP server (loads in Claude Code and Cowork; chat ignores local MCP servers).",
+  "author": {
+    "name": "Marshall Briggs",
+    "url": "https://github.com/MarshallBriggs"
+  },
+  "repository": "https://github.com/MarshallBriggs/mbriggs-skills",
+  "license": "MIT",
+  "keywords": [
+    "ux",
+    "playtest",
+    "smoketest",
+    "qa",
+    "testing",
+    "personas",
+    "playwright",
+    "mcp",
+    "design"
+  ],
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ]
+    }
+  }
+}
