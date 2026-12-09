@@ -43,6 +43,7 @@ Then turn on auto-update for the marketplace in `/plugin` → **Marketplaces** (
 
 | Skill | What it does | Works in |
 |---|---|---|
+| `analysis-story-deck` | At the end of an analysis session, inventories the findings (chat, multi-tab artifact, refreshed queries) into a Finds Log, helps you shape the story you lead, then builds a Claude Slides deck plus a one-page PDF summary diagram. | Chat, Cowork (Claude Code falls back to .pptx/PDF files) |
 | `grill-me` | Interviews you exhaustively about a feature, idea, or procedure until no open questions remain, then outputs a dossier (PRD, GitHub issue, spec, or freeform). | Chat, Cowork, Claude Code |
 | `playtest` | Autonomous UX playtest: simulates a user persona navigating your app in a real browser and produces structured feedback, bug, and competitive reports. | Claude Code, Cowork (needs Playwright MCP) |
 | `smoketest` | Reads the git diff, builds a tailored checklist, and verifies the changes in a real browser. | Claude Code, Cowork (needs Playwright MCP) |
