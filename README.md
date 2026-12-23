@@ -48,6 +48,10 @@ Then turn on auto-update for the marketplace in `/plugin` → **Marketplaces** (
 | `my-writing-style` | Turns rough notes, bullets or dictated word vomit into messages, emails and texts that sound like Marshall. | Chat, Cowork, Claude Code |
 | `playtest` | Autonomous UX playtest: simulates a user persona navigating your app in a real browser and produces structured feedback, bug, and competitive reports. | Claude Code, Cowork (needs Playwright MCP) |
 | `smoketest` | Reads the git diff, builds a tailored checklist, and verifies the changes in a real browser. | Claude Code, Cowork (needs Playwright MCP) |
+| `kickoff` | Ends a session cleanly: saves the live state in the repo, then prints one paste block for a fresh session. | Claude Code |
+| `my-turn` | Hands work over for manual testing: what was already checked, then one numbered list of what only you can check. | Claude Code |
+| `cleanup` | Merges finished work the way the repo's rules say, then removes merged branches and idle worktrees, using only git's safe commands. | Claude Code |
+| `bedtime` | Keeps the current work going overnight without questions, on a branch, and leaves a morning report. | Claude Code |
 
 The plugin bundles the Playwright MCP server (`npx @playwright/mcp`). It's a local server, so it loads in Claude Code and in Cowork sessions that run on your computer; chat ignores it. `playtest` and `smoketest` appear in chat but can't drive a browser there.
 
