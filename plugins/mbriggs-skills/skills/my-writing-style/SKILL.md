@@ -140,6 +140,8 @@ His own messages, with names and figures replaced and small typos fixed. Match t
 **Quick chat**
 > I'm working backwards from that point, chances are it's some kind of easy sync issue - I just have to find it
 
+> Just picked up a fresh keg from a local brewery over lunch, and I'm trying to be an adult until 5pm
+
 > We're all good from my angle. Once it starts running I'll check on the data to make sure nothing looks funky
 
 ## Improving this skill
