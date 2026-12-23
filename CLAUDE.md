@@ -22,11 +22,12 @@ All skills currently live in the single `mbriggs-skills` plugin and go to every 
 ## How changes reach every device
 
 1. Commit and push to `master` here. **Pushing is the release.**
-2. claude.ai pulls it (the marketplace is added on the account with **Sync automatically** on).
+2. claude.ai pulls it (the marketplace is added on the account with **Sync automatically** on). Direct pushes don't trigger that sync by themselves, so the job in `.github/workflows/sync-to-claude.yml` follows each one with a one-line merged pull request. README.md says why.
 3. Chat and Cowork get the new version; Claude Code downloads it as `mbriggs-skills@synced` at the next session start (`/reload-plugins` to load mid-session).
 
 ### Rules that keep it from drifting
 
+- **Pull before you start and again after you push.** The sync job adds a small commit to `master` after every direct push.
 - **Edit only in this repo.** Files under `~/.claude/plugins/synced/` are overwritten by the next sync.
 - **Don't save skill edits from a chat skill card.** That creates a separate standalone skill on the account. From chat, make the change as a commit/PR to this repo instead.
 - **Don't keep copies elsewhere** with the same names (`~/.claude/skills/`, or a per-machine `/plugin install` of this marketplace). Same-named local copies win over the synced one and go stale.

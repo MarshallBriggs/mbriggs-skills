@@ -69,6 +69,23 @@ See the [project setup guide](plugins/mbriggs-skills/skills/playtest/templates/p
 
 Project config lives at `.claude/smoketest/config.md` and is scaffolded on first run (template: [config_template.md](plugins/mbriggs-skills/skills/smoketest/templates/config_template.md)).
 
+## Why is GitHub making pull requests by itself?
+
+Small pull requests called "Sync direct push ... to Claude" are expected. There is nothing to do.
+
+- **What happens:** when a change is pushed straight to `master`, a job opens a one-line pull request
+  and merges it, usually within half a minute. The line is only a marker, in
+  `plugins/mbriggs-skills/.last-direct-push`.
+- **Why:** "Sync automatically" on claude.ai does not notice direct pushes to a personal marketplace.
+  It does notice merged pull requests. This is a Claude bug:
+  https://github.com/anthropics/claude-code/issues/95456
+- **Where it lives:** `.github/workflows/sync-to-claude.yml`. It needs one repository setting:
+  Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests".
+- **If skills stop updating:** look at the Actions tab for a failed run. Meanwhile, use "Check for
+  updates" on claude.ai (plugins page, Add, Manage marketplaces, the menu beside the marketplace).
+- **When to remove it:** once that bug is fixed. Delete the job file and the marker file, turn the
+  setting off, and remove this section.
+
 ## License
 
 MIT
