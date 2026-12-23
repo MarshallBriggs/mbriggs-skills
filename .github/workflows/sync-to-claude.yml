@@ -1,0 +1,49 @@
+# Why this exists: Claude accounts only pick up merged pull requests from a personal marketplace,
+# not direct pushes (https://github.com/anthropics/claude-code/issues/95456).
+# After a direct push to master, this job opens and merges a one-line pull request to trigger the
+# sync. It does nothing when the push already came from a pull request. See README.md.
+name: Sync to Claude
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-to-claude
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      SHA: ${{ github.sha }}
+      RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+      STAMP: plugins/mbriggs-skills/.last-direct-push
+    steps:
+      - name: Open and merge a pull request if this was a direct push
+        run: |
+          set -euo pipefail
+          merged=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq '[.[] | select(.merged_at != null)] | length')
+          if [ "$merged" -gt 0 ]; then
+            echo "This push came from a merged pull request. Nothing to do."
+            exit 0
+          fi
+          branch="sync-$RUN"
+          head=$(gh api "repos/$REPO/git/ref/heads/master" --jq .object.sha)
+          gh api "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$head" --silent
+          old=$(gh api "repos/$REPO/contents/$STAMP?ref=$branch" --jq .sha 2>/dev/null) || old=""
+          args=(-X PUT "repos/$REPO/contents/$STAMP" -f branch="$branch"
+                -f message="Sync direct push ${SHA:0:7} to Claude"
+                -f content="$(printf 'Last direct push synced: %s\n' "$SHA" | base64 -w0)")
+          if [ -n "$old" ]; then args+=(-f sha="$old"); fi
+          gh api "${args[@]}" --silent
+          url=$(gh pr create --repo "$REPO" --base master --head "$branch" \
+            --title "Sync direct push ${SHA:0:7} to Claude" \
+            --body "Opened and merged by the Sync to Claude job. See README.md.")
+          gh pr merge "$url" --merge --delete-branch
