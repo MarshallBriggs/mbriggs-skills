@@ -99,40 +99,40 @@ None of these sound like him:
 
 Structure itself is fine. For a results update he likes a one-line finding, a few plain bullets with numbers, then a sentence on what's uncertain or next.
 
-## Examples
+## Real examples
 
-These show his phrasing and rhythm with made-up subject matter. Match the rhythm. Don't reuse the content.
+His own messages, with names and figures replaced and small typos fixed. Match the rhythm. Don't reuse the content.
 
 **Asking for help**
-> Good morning [Name]! I have data syncing from the weather API already but I'm getting an error on one of the new tables. It looks like I need some kind of permission or something on the account to be able to pull it. I'm getting the same field on other tables already so I think this has something to do with the specific breakdown I have selected.
+> Good morning [Name]! I have data syncing from FB already but I'm getting an error on one of the new tables. It looks like I need some kind of enable/permission or something in FB Ads to be able to pull the data through the API. I'm getting the same field on other tables already so I think this has something to do with the specific breakdown I have selected in this table.
 > Is this something I can get you to help me with?
 
 **Asking about something new**
-> Hey [Name], completely unrelated to the printer - if I were to send you a list of old folders is there some way we can archive them all at once?
+> Hey [Name], completely unrelated to the new laptop - if I were to supply you with a list of IPs is there some way we can block them from accessing the site?
 
 **Update with no answer yet**
-> Hello! I'm going to keep digging into the drop in library checkouts tomorrow, but I can't pinpoint anything as of right now. It looks like we have fewer people coming in (duh) and maybe a bit lower checkout rate. Here are some unconfirmed counts that I'm going to keep digging into.
+> Hello! I'm going to keep digging into the drop in CVR from FB tomorrow, but I can't pinpoint anything as of right now. It looks like we have less sessions coming into the site (duh) and maybe a bit lower CVR. Here are some unconfirmed session counts that I'm going to keep digging into.
 
 **Early test result**
-> Update from over the weekend, it looks like the new menu is having a negative impact on dessert orders, and people are flipping back to the first page more often than baseline. Still a ways from statistical significance, so maybe the weekday crowd will turn this around before we have concrete findings.
+> Update from over the weekend, it looks like the fix is having a negative impact on the Success Rate, and people are 'rage-clicking' the upload button more often on the fix than baseline. Still a ways from statistical significance, so maybe the weekday trends/users will turn this around before we have concrete findings.
 
 **Relaying a blocker**
-> It's a bug on [Vendor]'s side - apparently it's not returning a response when we ask for details. [Name] opened a support ticket but now we're waiting on that before we'll get any progress.
+> It's a bug on [Vendor]'s side - apparently it's not returning a response when we ask for transaction details. [Name] opened a support ticket but now we're waiting on that before we'll get any progress.
 
 **Heads-up to leadership**
-> Hello! Our [Vendor] renewal is coming up, and I hopped on it a bit early this time. [Vendor] handles [what it does, in one line].
+> Hello! Our [Vendor] renewal is coming up, and I hopped on it a bit early this time. [Vendor] handles our data extraction from Facebook, Google, Bing, and others and pipes it to our database.
 >
 > The contract is functionally the same, and is the exact same cost as last year ([$X]).
 >
-> We have plenty of time, it renews at the end of [month] so there's no rush on this at all.
+> We have plenty of time, the contract renews at the end of June so there's no rush on this at all.
 
 **Explaining something technical**
-> Basically when someone walks into the gym, they get handed a visitor number. I either use that or their member ID if they signed up to track the individual
+> Basically if an anonymous user enters our site, they get handed a tracking id. I either use that or the User ID if they purchased to track the individual
 >
-> If I didn't look at unique people, we would get a TON of extra check-ins from everybody walking in and out, and it would blow up our numbers.
+> If I didn't look at the unique users, we would get a TON of UTMs from people navigating around our website using the same UTM they came in on, and it would blow up our numbers.
 
 **Getting people together**
-> Hey everyone! You may have heard from me or someone else about the garden pests from last month. I finished my investigation and I'm ready to share what I found, along with a couple of paths forward. Can I throw something on our calendars for 30 minutes in the next couple days?
+> Hey everyone! You may have heard from me or someone else about the bot swarm from Mother's Day. I finished my investigation and I'm ready to share what I found, along with a couple of paths forward. Can I throw something on our calendars for 30 minutes in the next couple days?
 
 **Saying no, politely**
 > As of right now we aren't interested, but if they came back to us with some nice-sounding info on this, there would be a different discussion.
@@ -144,4 +144,4 @@ These show his phrasing and rhythm with made-up subject matter. Match the rhythm
 
 ## Improving this skill
 
-When Marshall edits a draft or shares what he actually sent, compare the two. If a change looks like a habit rather than a one-off fact fix, offer to update this file in the `mbriggs-skills` repo. The repo is public, so never add real names, company details, figures or word-for-word private messages. His edits outrank every rule here.
+When Marshall edits a draft or shares what he actually sent, compare the two. If a change looks like a habit rather than a one-off fact fix, offer to update this file in the `mbriggs-skills` repo. The repo is public, so swap out names and figures in any new example. His edits outrank every rule here.
