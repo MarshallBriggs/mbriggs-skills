@@ -48,6 +48,7 @@ Then turn on auto-update for the marketplace in `/plugin` → **Marketplaces** (
 | `playtest` | Autonomous UX playtest: simulates a user persona navigating your app in a real browser and produces structured feedback, bug, and competitive reports. | Claude Code, Cowork (needs Playwright MCP) |
 | `smoketest` | Reads the git diff, builds a tailored checklist, and verifies the changes in a real browser. | Claude Code, Cowork (needs Playwright MCP) |
 | `kickoff` | Ends a session cleanly: saves the live state in the repo, then opens the next session itself (or prints a paste block where it cannot). | Claude Code |
+| `group-review` | Sends two or three independent reviewers at any piece of work (a design, plan, document, list or code), each from a different real-world viewpoint, then confirms what they found and fixes what is real. | Chat (one viewpoint at a time), Cowork, Claude Code |
 | `my-turn` | Hands work over for manual testing: what was already checked, then one numbered list of what only you can check. | Claude Code |
 | `cleanup` | Merges finished work the way the repo's rules say, then removes merged branches and idle worktrees, using only git's safe commands. | Claude Code |
 | `bedtime` | Keeps the current work going overnight without questions, on a branch, and leaves a morning report. | Claude Code |
